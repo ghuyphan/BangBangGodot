@@ -1,56 +1,91 @@
 <h1 align="center">BangBangGodot</h1>
 
 <p align="center">
-  <img src="doc/media/readme-cover.jpg" alt="Tank Ghost logo beside tanks trading fire on a battlefield" width="960">
+  <img src="doc/media/readme-cover.jpg" alt="Tank Ghost logo and tanks exchanging fire on a battlefield" width="960">
 </p>
 
 <p align="center">
-  <strong>Tank Ghost</strong> is a tank battler with a Godot client and a Python game server.
-  Fight in multiplayer arenas, clear campaign stages, and upgrade your tanks in the garage.
+  <strong>Pick a tank, take it into the arena, and bring it back to the garage for an upgrade.</strong><br>
+  Tank Ghost pairs a Godot client with a Python game server you can run on your Mac.
 </p>
 
 <p align="center">
-  <a href="#play-locally"><strong>Play locally</strong></a> &nbsp;·&nbsp;
-  <a href="#restore-the-server-assets">Restore assets</a> &nbsp;·&nbsp;
+  <a href="#get-playing-on-macos"><strong>Get playing on macOS →</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v1">Game asset downloads</a> &nbsp;·&nbsp;
   <a href="doc/agent-workflow.md">Developer guide</a>
 </p>
 
-## From the lobby
+## Choose your fight
 
-| **Đấu Trường · PvP Arena** | **Phụ Bản · PvE Missions** |
+| Đấu Trường · PvP Arena | Phụ Bản · PvE Missions |
 | :--- | :--- |
-| ![PvP Arena card from the Tank Ghost lobby](bangbangclient/client_godot/assets/ui/lobby/card_pvp.png) | ![PvE Missions card from the Tank Ghost lobby](bangbangclient/client_godot/assets/ui/lobby/card_pve.png) |
-| Create or join a room to battle other players. | Fight AI enemies and progress through campaign chapters. |
+| ![PvP Arena lobby card](bangbangclient/client_godot/assets/ui/lobby/card_pvp.png) | ![PvE Missions lobby card](bangbangclient/client_godot/assets/ui/lobby/card_pve.png) |
+| Create or join a multiplayer room and put your tank build up against other players. | Take on AI enemies, clear campaign stages, and work your way through the chapters. |
 
-## Play locally
+Between battles, visit the garage to switch tanks, upgrade them, and customize your build with crystals and skins.
 
-The included launcher runs on **macOS** with **Godot 4.7** and **Python 3.12+**.
+## Get playing on macOS
 
-1. [Restore the server assets](#restore-the-server-assets).
-2. Copy an existing game database to `bangbangclient/data/bangbang.sqlite3`. The launcher requires it on first run. The database is stored outside Git.
-3. Start the server and client together from the repository root.
+**Before you download** · You’ll need Godot 4.7, Python 3.12 or newer, and an existing compatible `bangbang.sqlite3` game database. The public release contains the game assets. A starter database is still needed for a first-time install from scratch.
 
-   ```sh
-   ./bangbangclient/Choi_Godot.command
-   ```
+### 1. Clone and download the game files
 
-If Godot is installed outside `/Applications` and is unavailable on `PATH`, set `GODOT_BIN` to the executable path.
-
-## Restore the server assets
-
-Download the three archives and `SHA256SUMS` from the [server asset release](https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v1). Save all four files in the repository root, then verify and extract them.
+The download is about **2 GB**. Run this in Terminal to fetch the release files, verify their checksums, and extract them.
 
 ```sh
-shasum -a 256 -c SHA256SUMS &&
-  tar -xzf server-assets.tar.gz &&
-  tar -xzf server-effects.tar.gz &&
-  tar -xzf server-versioned-assets.tar.gz
+git clone https://github.com/ghuyphan/BangBangGodot.git
+cd BangBangGodot
+
+(
+  set -eu
+  release=https://github.com/ghuyphan/BangBangGodot/releases/download/server-assets-v1
+  for file in SHA256SUMS server-assets.tar.gz server-effects.tar.gz server-versioned-assets.tar.gz; do
+    curl --fail --location --retry 3 --output "$file" "$release/$file"
+  done
+
+  shasum -a 256 -c SHA256SUMS
+  for archive in server-assets.tar.gz server-effects.tar.gz server-versioned-assets.tar.gz; do
+    tar -xzf "$archive"
+  done
+)
 ```
 
-The archives restore `bangbangclient/server/public/godot/`.
+The extracted files go into `bangbangclient/server/public/godot/`. For a manual download, grab the same four files from the [server asset release](https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v1).
 
-## Explore the code
+### 2. Add your save and import the client
 
-- [Godot client](bangbangclient/client_godot/) handles the lobby, garage, battle presentation, and client networking.
-- [Python server](bangbangclient/server/) handles accounts, multiplayer rooms, combat rules, and persistence.
-- [Tests](bangbangclient/tests/) contains Python tests and the Godot end-to-end harness. The [developer guide](doc/agent-workflow.md) covers isolated runs and verification.
+Place a **copy** of your compatible database at `bangbangclient/data/bangbang.sqlite3`. Create the `data` directory if needed.
+
+In Godot’s Project Manager, import `bangbangclient/client_godot/project.godot`. Open it once, let the asset import finish, then close the editor.
+
+### 3. Launch Tank Ghost
+
+From the repository root, run:
+
+```sh
+./bangbangclient/Choi_Godot.command
+```
+
+The launcher starts the local Python server and opens the game. Sign in with an account on your local server, then choose **Phụ Bản** for PvE or **Đấu Trường** for PvP.
+
+<p align="center">
+  <img src="doc/media/local-sign-in.jpg" alt="Actual Tank Ghost sign-in screen rendered by the Godot client" width="700">
+</p>
+
+<details>
+<summary><strong>Troubleshooting first launch</strong></summary>
+
+- **Godot is installed somewhere else.** Point the launcher at its executable, for example `GODOT_BIN="$HOME/Downloads/Godot.app/Contents/MacOS/Godot" ./bangbangclient/Choi_Godot.command`.
+- **The launcher reports a missing database.** Check the filename and location. The expected path is `bangbangclient/data/bangbang.sqlite3`.
+- **An asset checksum fails.** Download that archive again before extracting it.
+
+</details>
+
+## Explore the project
+
+| Where | What lives there |
+| :--- | :--- |
+| [Godot client](bangbangclient/client_godot/) | Lobby, garage, battle rendering, and client networking |
+| [Python server](bangbangclient/server/) | Accounts, rooms, combat simulation, and saved progress |
+| [Tests](bangbangclient/tests/) | Backend tests and the Godot test harness |
+| [Developer guide](doc/agent-workflow.md) | Isolated server runs, development workflow, and verification |
