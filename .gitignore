@@ -1,0 +1,14 @@
+.DS_Store
+.godot/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sqlite*
+/bangbangclient/data/
+/bangbangclient/runtime/
+/bangbangclient/server/public/godot/
