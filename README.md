@@ -1,33 +1,44 @@
-# BangBangGodot
+<h1 align="center">BangBangGodot</h1>
 
-![BangBangGodot splash art showing tanks in battle](bangbangclient/client_godot/assets/boot/splash.png)
+<p align="center">
+  <img src="doc/media/readme-cover.jpg" alt="Tank Ghost logo beside tanks trading fire on a battlefield" width="960">
+</p>
 
-**A Godot tank battler with a Python game server.** Join a PvP room or take on PvE missions, then gear up in the garage.
+<p align="center">
+  <strong>Tank Ghost</strong> is a tank battler with a Godot client and a Python game server.
+  Fight in multiplayer arenas, clear campaign stages, and upgrade your tanks in the garage.
+</p>
 
-[Play locally](#play-locally) · [Download server assets](#server-assets) · [Developer workflow](doc/agent-workflow.md)
+<p align="center">
+  <a href="#play-locally"><strong>Play locally</strong></a> &nbsp;·&nbsp;
+  <a href="#restore-the-server-assets">Restore assets</a> &nbsp;·&nbsp;
+  <a href="doc/agent-workflow.md">Developer guide</a>
+</p>
 
-## Game modes
+## From the lobby
 
-| PvP Arena | PvE Missions |
+| **Đấu Trường · PvP Arena** | **Phụ Bản · PvE Missions** |
 | :--- | :--- |
-| ![PvP Arena card from the game lobby](bangbangclient/client_godot/assets/ui/lobby/card_pvp.png) | ![PvE Missions card from the game lobby](bangbangclient/client_godot/assets/ui/lobby/card_pve.png) |
-| Battle other players in multiplayer rooms. | Fight AI enemies and progress through campaign chapters. |
+| ![PvP Arena card from the Tank Ghost lobby](bangbangclient/client_godot/assets/ui/lobby/card_pvp.png) | ![PvE Missions card from the Tank Ghost lobby](bangbangclient/client_godot/assets/ui/lobby/card_pve.png) |
+| Create or join a room to battle other players. | Fight AI enemies and progress through campaign chapters. |
 
 ## Play locally
 
-1. On macOS, install Godot and Python 3.12 or newer. The client project targets Godot 4.7.
-2. Restore the [server assets](#server-assets) and place an existing game database at `bangbangclient/data/bangbang.sqlite3`. The launcher requires this database, which is stored outside Git.
-3. From the repository root, run the local launcher.
+The included launcher runs on **macOS** with **Godot 4.7** and **Python 3.12+**.
+
+1. [Restore the server assets](#restore-the-server-assets).
+2. Copy an existing game database to `bangbangclient/data/bangbang.sqlite3`. The launcher requires it on first run. The database is stored outside Git.
+3. Start the server and client together from the repository root.
 
    ```sh
    ./bangbangclient/Choi_Godot.command
    ```
 
-The launcher starts the local Python server and opens the Godot client. If Godot is installed in a custom location, set `GODOT_BIN` to its executable path.
+If Godot is installed outside `/Applications` and is unavailable on `PATH`, set `GODOT_BIN` to the executable path.
 
-## Server assets
+## Restore the server assets
 
-Download the three archives and `SHA256SUMS` from the [server asset release](https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v1). Put them in the repository root, then verify and extract them.
+Download the three archives and `SHA256SUMS` from the [server asset release](https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v1). Save all four files in the repository root, then verify and extract them.
 
 ```sh
 shasum -a 256 -c SHA256SUMS &&
@@ -38,11 +49,8 @@ shasum -a 256 -c SHA256SUMS &&
 
 The archives restore `bangbangclient/server/public/godot/`.
 
-## Project layout
+## Explore the code
 
-| Path | Contents |
-| :--- | :--- |
-| [Godot client](bangbangclient/client_godot/) | Lobby, garage, battle UI, and client networking |
-| [Python server](bangbangclient/server/) | Accounts, multiplayer rooms, combat rules, and persistence |
-| [Tests](bangbangclient/tests/) | Python tests and the Godot E2E harness |
-| [Developer workflow](doc/agent-workflow.md) | Local setup, isolated runs, and verification commands |
+- [Godot client](bangbangclient/client_godot/) handles the lobby, garage, battle presentation, and client networking.
+- [Python server](bangbangclient/server/) handles accounts, multiplayer rooms, combat rules, and persistence.
+- [Tests](bangbangclient/tests/) contains Python tests and the Godot end-to-end harness. The [developer guide](doc/agent-workflow.md) covers isolated runs and verification.
