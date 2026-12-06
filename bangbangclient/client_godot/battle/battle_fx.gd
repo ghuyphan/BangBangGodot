@@ -16,6 +16,7 @@ const FPS: float = 24.0
 const WAIT: float = 1.5
 const HOLD_MAX: float = 20.0
 const Settings = preload("res://settings.gd")
+const QUAN_VU_PHA_QUAN_SPACE: int = 415301
 
 var view: CanvasItem
 var pack: Node
@@ -389,22 +390,25 @@ func _parts(fx: Dictionary, battle) -> Array:
 				parts.append({"key": ex.u, "pos": bullet.start, "angle": rotation(bullet.start, bullet.dest) if ex.has("ud") else 0.0, 
 					"offset": Vector2.ZERO, "every": 1.0, "bottom": ex.has("l")})
 		"skill":
-			var entry: Dictionary = pack.skill(int(fx.skill))
+			var skill: int = int(fx.skill)
+			var entry: Dictionary = pack.skill(skill)
 			var ids: Array = [entry.get("c", 0)] if fx.ready else [entry.get("s", 0), entry.get("a", 0)]
 			var caster: Dictionary = battle.actor(int(fx.caster))
 			var at: Vector2 = caster.pos if caster.has("pos") else fx.start
-
+			# This skin puts the target's blade animation in the caster-effect slot.
+			var target_slash: bool = skill == QUAN_VU_PHA_QUAN_SPACE and not fx.ready
+			var use_pos: Vector2 = fx.pos if target_slash else at
 
 			for id: Variant in ids:
 				var ex: Dictionary = pack.exhibit(int(id))
 				if ex.has("u") and (flashy or ex.has("uk")):
-					parts.append({"key": ex.u, "pos": at, "angle": rotation(fx.start, fx.pos) if ex.has("ud") else 0.0, 
+					parts.append({"key": ex.u, "pos": use_pos, "angle": rotation(fx.start, fx.pos) if ex.has("ud") else 0.0,
 						"offset": Vector2.ZERO, "every": 1.0, "bottom": ex.has("l"), "use": true, "loop": fx.get("hold", false)})
-				if ex.has("x") and (flashy or ex.has("xk")):
+				if ex.has("x") and (flashy or ex.has("xk") or target_slash):
 					parts.append({"key": ex.x, "pos": fx.pos, "angle": rotation(fx.start, fx.pos) if ex.has("xr") else 0.0, 
 						"offset": _vec(ex.get("xo")), "every": maxf(1.0, float(ex.get("xi", 1))), "bottom": false})
 
-			var name_key: String = pack.skill_name(int(fx.skill))
+			var name_key: String = pack.skill_name(skill)
 			if not name_key.is_empty() and int(fx.get("count", 1)) == 1 and (int(entry.get("c", 0)) == 0 or fx.ready) and Settings.on("skill_name"):
 				parts.append({"key": name_key, "pos": at, "angle": 0.0, "offset": Vector2.ZERO, "every": 1.0, "bottom": false})
 		"death":
