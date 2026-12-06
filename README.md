@@ -26,7 +26,7 @@ Between battles, visit the garage to switch tanks, upgrade them, and customize y
 
 ## Get playing on macOS
 
-**Before you download** · You’ll need Godot 4.7, Python 3.12 or newer, and an existing compatible `bangbang.sqlite3` game database. The public release contains the game assets. A starter database is still needed for a first-time install from scratch.
+**Before you download** · You’ll need Godot 4.7 and Python 3.12 or newer. The public release includes the game assets and a starter database for a fresh install.
 
 ### 1. Clone and download the game files
 
@@ -50,11 +50,27 @@ cd BangBangGodot
 )
 ```
 
-The extracted files go into `bangbangclient/server/public/godot/`. For a manual download, grab the same four files from the [server asset release](https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v2).
+The extracted files go into `bangbangclient/server/public/godot/`. For a manual download, grab the three asset archives and `SHA256SUMS` from the [server asset release](https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v2).
 
 ### 2. Add your save and import the client
 
-Place a **copy** of your compatible database at `bangbangclient/data/bangbang.sqlite3`. Create the `data` directory if needed.
+If you already have a compatible save, place a **copy** at `bangbangclient/data/bangbang.sqlite3`. For a fresh install, run the following from the repository root. It preserves an existing save.
+
+```sh
+(
+  set -eu
+  save=bangbangclient/data/bangbang.sqlite3
+  if [ ! -e "$save" ]; then
+    release=https://github.com/ghuyphan/BangBangGodot/releases/download/server-assets-v2
+    for file in starter-bangbang.sqlite3 starter-bangbang.sqlite3.sha256; do
+      curl --fail --location --retry 3 --output "$file" "$release/$file"
+    done
+    shasum -a 256 -c starter-bangbang.sqlite3.sha256
+    mkdir -p bangbangclient/data
+    cp -n starter-bangbang.sqlite3 "$save"
+  fi
+)
+```
 
 In Godot’s Project Manager, import `bangbangclient/client_godot/project.godot`. Open it once, let the asset import finish, then close the editor.
 
@@ -66,7 +82,7 @@ From the repository root, run:
 ./bangbangclient/Choi_Godot.command
 ```
 
-The launcher starts the local Python server and opens the game. Sign in with an account on your local server, then choose **Phụ Bản** for PvE or **Đấu Trường** for PvP.
+The launcher starts the local Python server and opens the game. Create a local account or sign in, then choose **Phụ Bản** for PvE or **Đấu Trường** for PvP.
 
 <p align="center">
   <img src="doc/media/local-sign-in.jpg" alt="Actual Tank Ghost sign-in screen rendered by the Godot client" width="700">
