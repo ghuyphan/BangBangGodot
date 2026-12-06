@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="#get-playing-on-macos"><strong>Get playing on macOS →</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v1">Game asset downloads</a> &nbsp;·&nbsp;
+  <a href="https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v2">Game asset downloads</a> &nbsp;·&nbsp;
   <a href="doc/agent-workflow.md">Developer guide</a>
 </p>
 
@@ -38,7 +38,7 @@ cd BangBangGodot
 
 (
   set -eu
-  release=https://github.com/ghuyphan/BangBangGodot/releases/download/server-assets-v1
+  release=https://github.com/ghuyphan/BangBangGodot/releases/download/server-assets-v2
   for file in SHA256SUMS server-assets.tar.gz server-effects.tar.gz server-versioned-assets.tar.gz; do
     curl --fail --location --retry 3 --output "$file" "$release/$file"
   done
@@ -50,7 +50,7 @@ cd BangBangGodot
 )
 ```
 
-The extracted files go into `bangbangclient/server/public/godot/`. For a manual download, grab the same four files from the [server asset release](https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v1).
+The extracted files go into `bangbangclient/server/public/godot/`. For a manual download, grab the same four files from the [server asset release](https://github.com/ghuyphan/BangBangGodot/releases/tag/server-assets-v2).
 
 ### 2. Add your save and import the client
 
